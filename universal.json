@@ -1,0 +1,51 @@
+{
+  "name": "Universal GDPR/IAB TCF Rule",
+  "urlMatch": [
+    "*"
+  ],
+  "detectors": [
+    {
+      "type": "css",
+      "selector": "div[role='dialog'], .cookie-banner, .consent-modal"
+    }
+  ],
+  "actions": [
+    {
+      "type": "click",
+      "selector": "button:contains('Manage Settings'), button:contains('Settings')"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 1000
+    },
+    {
+      "type": "clickAll",
+      "selector": "input[type='checkbox'], button[role='switch']"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 500
+    },
+    {
+      "type": "click",
+      "selector": "button:contains('Global Vendor List'), button:contains('Vendor Settings')"
+    },
+    {
+      "type": "wait",
+      "milliseconds": 1000
+    },
+    {
+      "type": "clickAll",
+      "selector": "input[type='checkbox'], button[role='switch']"
+    },
+    {
+      "type": "scroll",
+      "direction": "down",
+      "amount": "max"
+    },
+    {
+      "type": "click",
+      "selector": "button:contains('Confirm Choices'), button:contains('Save')"
+    }
+  ]
+}
